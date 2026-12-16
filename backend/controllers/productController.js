@@ -28,9 +28,9 @@ const getProducts = asyncHandler(async (req, res) => {
   if(req.query.gender){
     filter = { ...keyword, ...categoryFilter ,gender};
   }
-   
+ 
   const count = await Product.countDocuments(filter);
-  //console.log(filter)
+  
   const products = await Product.find(filter)
     .limit(pageSize)
     .skip(pageSize * (page - 1));
@@ -102,7 +102,7 @@ const updateProduct = asyncHandler(async (req, res) => {
     product.category = category;
     product.countInStock = countInStock;
     product.gender = gender
-
+    
     const updatedProduct = await product.save();
     res.json(updatedProduct);
   } else {
@@ -192,7 +192,9 @@ const listMyProducts = asyncHandler(async (req, res) => {
     ? { name: { $regex: req.query.keyword, $options: 'i' } }
     : {};
 
-  const filter = { ...keyword, user: req.user._id };
+  const filter = { ...keyword, user: req.user._id , };
+  
+ 
   const count = await Product.countDocuments(filter);
   const products = await Product.find(filter)
     .limit(pageSize)
